@@ -1,0 +1,92 @@
+:root{
+  --bg:#fff9fb;
+  --ink:#222222;
+  --accent:#2ec5ff;
+  --accent-2:#7ee081;
+  --bubble:#e0f7ff;
+  --soap:#ffd3f4;
+  --germ:#6c63ff;
+}
+
+*{box-sizing:border-box}
+html,body{padding:0;margin:0}
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 20% -10%, #f1fbff 0%, #fff 60%), var(--bg);
+  color: var(--ink);
+}
+
+.container{
+  max-width: 1000px;
+  padding: 24px;
+  margin: 0 auto;
+}
+.header{ text-align:center; margin: 12px 0 20px; }
+.header h1{ margin: 0 0 6px; font-size: 36px; }
+.tagline{ margin:0; color:#444; }
+.footer{ text-align:center; margin-top: 28px; color:#333 }
+.footer .hashtags{ opacity:0.7; margin-top: 4px }
+
+.card{
+  background:white;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.stage{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+@media (max-width: 840px){
+  .stage{ grid-template-columns: 1fr; }
+}
+
+.scene{
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(180deg, #e9fbff 0%, #ffffff 80%);
+  position: relative;
+}
+
+.controls{
+  display:flex; align-items:center; gap:12px; padding: 14px 16px; border-top: 1px solid rgba(0,0,0,0.06);
+}
+.button{
+  appearance:none; border:0; background: var(--accent); color:white; padding: 10px 14px; border-radius: 999px; font-weight: 700; cursor:pointer; box-shadow: 0 6px 20px rgba(46,197,255,0.35);
+}
+.button.secondary{ background: var(--accent-2); box-shadow: 0 6px 20px rgba(126,224,129,0.35); }
+.button:disabled{ opacity:0.55; cursor:not-allowed }
+
+.progress{ flex:1; height: 8px; background: #f0f3f6; border-radius: 999px; position:relative; overflow:hidden }
+.progress > span{ position:absolute; left:0; top:0; bottom:0; width:0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .2s ease }
+
+.lyrics{
+  padding: 16px; background: #fff; border-left: 1px solid rgba(0,0,0,0.06);
+}
+@media (max-width: 840px){ .lyrics{ border-left: 0; border-top: 1px solid rgba(0,0,0,0.06); } }
+
+.lyricLine{ font-size: 18px; line-height: 1.5; margin: 6px 0; }
+.lyricLine.active{ color: #0b6b9e; font-weight: 800 }
+.lyricWord{ padding: 2px 3px; border-radius: 6px }
+.lyricWord.on{ background: rgba(46,197,255,0.25) }
+
+.badge{ display:inline-block; background: var(--bubble); color:#157aa6; padding: 4px 10px; border-radius: 999px; font-weight: 700; margin-left: 8px; }
+
+/* Cartoon bits */
+.bubble{ fill: var(--bubble); stroke: #bfefff; stroke-width: 2px; opacity: 0.85; }
+.soap{ fill: var(--soap); stroke: #ffb9ec; stroke-width: 2px; }
+.germ{ fill: var(--germ); }
+
+.float{
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float{
+  0%{ transform: translateY(0px) }
+  50%{ transform: translateY(-12px) }
+  100%{ transform: translateY(0px) }
+}
+
+.spin{ animation: spin 8s linear infinite }
+@keyframes spin{ from{ transform: rotate(0) } to{ transform: rotate(360deg) } }
